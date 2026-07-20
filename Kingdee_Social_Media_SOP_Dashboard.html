@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kingdee International · 海外新媒体运营 SOP Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ============ Tokens ============ */
+:root{
+  --kd-blue:#155EEF;
+  --kd-blue-dark:#0B3FAE;
+  --kd-blue-light:#EAF0FE;
+  --navy:#0B1B33;
+  --bg:#F3F5F9;
+  --card:#FFFFFF;
+  --border:#E4E9F2;
+  --text:#0B1B33;
+  --text-muted:#5B6B85;
+  --text-faint:#8C99B3;
+
+  --success:#15803D;
+  --success-bg:#E8F6EC;
+  --warning:#B45309;
+  --warning-bg:#FEF3E0;
+  --pending:#64748B;
+  --pending-bg:#EEF1F6;
+  --danger:#C0362C;
+  --danger-bg:#FBEAE8;
+
+  --mod-build:#155EEF;
+  --mod-build-bg:#EAF0FE;
+  --mod-manage:#7C3AED;
+  --mod-manage-bg:#F2EBFE;
+  --mod-operate:#0E9F8C;
+  --mod-operate-bg:#E4F7F4;
+  --mod-review:#D97706;
+  --mod-review-bg:#FEF3E0;
+
+  --radius-sm:8px;
+  --radius-md:14px;
+  --radius-lg:20px;
+  --shadow-card:0 1px 2px rgba(11,27,51,0.04), 0 1px 12px rgba(11,27,51,0.05);
+  --sidebar-w:264px;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Sora',sans-serif; letter-spacing:-0.01em;}
+.mono{font-family:'JetBrains Mono',monospace;}
+:focus-visible{outline:2px solid var(--kd-blue); outline-offset:2px;}
+
+/* ============ Layout ============ */
+.app{display:flex; min-height:100vh;}
+
+.sidebar{
+  width:var(--sidebar-w);
+  background:linear-gradient(180deg,#0B1B33 0%, #0F2249 100%);
+  color:#fff;
+  position:fixed;
+  top:0; left:0; bottom:0;
+  display:flex;
+  flex-direction:column;
+  padding:26px 18px;
+  z-index:40;
+}
+.brand{display:flex; align-items:center; gap:12px; padding:4px 10px 26px 10px;}
+.brand-mark{
+  width:38px; height:38px; border-radius:10px;
+  background:linear-gradient(135deg,var(--kd-blue),#5B8DFF);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Sora',sans-serif; font-weight:700; font-size:15px; color:#fff;
+  box-shadow:0 4px 14px rgba(21,94,239,0.45);
+  flex-shrink:0;
+}
+.brand-text{line-height:1.25;}
+.brand-text .t1{font-family:'Sora',sans-serif; font-weight:700; font-size:14.5px; color:#fff;}
+.brand-text .t2{font-size:11px; color:#8FA3D0; letter-spacing:.02em;}
+
+.nav-label{
+  font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em;
+  color:#5F76A8; padding:18px 12px 8px;
+}
+.nav{list-style:none; display:flex; flex-direction:column; gap:2px;}
+.nav-item{
+  display:flex; align-items:center; gap:11px;
+  padding:10px 12px; border-radius:10px;
+  color:#B7C4E3; font-size:13.5px; font-weight:500;
+  cursor:pointer; transition:background .15s ease, color .15s ease;
+  position:relative;
+}
+.nav-item i{width:18px; text-align:center; font-size:14px; color:#7C90C2;}
+.nav-item:hover{background:rgba(255,255,255,0.06); color:#fff;}
+.nav-item.active{background:rgba(21,94,239,0.22); color:#fff;}
+.nav-item.active i{color:#6C9BFF;}
+.nav-item.active::before{
+  content:''; position:absolute; left:-18px; top:8px; bottom:8px; width:3px;
+  background:var(--kd-blue); border-radius:0 3px 3px 0;
+}
+
+.sidebar-footer{
+  margin-top:auto; padding:14px 12px; border-top:1px solid rgba(255,255,255,0.08);
+}
+.sidebar-footer .row{display:flex; justify-content:space-between; font-size:11px; color:#6C81AE; padding:3px 0;}
+.sidebar-footer .row span:last-child{color:#B7C4E3; font-weight:500;}
+
+.main{margin-left:var(--sidebar-w); flex:1; display:flex; flex-direction:column; min-width:0;}
+
+.topbar{
+  position:sticky; top:0; z-index:30;
+  background:rgba(243,245,249,0.85);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:20px 36px;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+  flex-wrap:wrap;
+}
+.topbar h1{font-size:21px; font-weight:700; color:var(--navy);}
+.topbar .sub{font-size:12.5px; color:var(--text-muted); margin-top:3px;}
+.topbar-right{display:flex; align-items:center; gap:10px;}
+.pill{
+  display:flex; align-items:center; gap:6px;
+  background:#fff; border:1px solid var(--border); border-radius:999px;
+  padding:7px 13px; font-size:12px; font-weight:600; color:var(--text-muted);
+}
+.pill.accent{background:var(--kd-blue-light); border-color:transparent; color:var(--kd-blue-dark);}
+.pill i{font-size:11px;}
+
+.content{padding:28px 36px 60px; max-width:1400px; width:100%;}
+.page{display:none; animation:fadein .25s ease;}
+.page.active{display:block;}
+@keyframes fadein{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+.section-title{display:flex; align-items:baseline; justify-content:space-between; margin:34px 0 14px;}
+.section-title:first-child{margin-top:0;}
+.section-title h2{font-size:15.5px; font-weight:700; color:var(--navy);}
+.section-title .hint{font-size:12px; color:var(--text-faint);}
+
+/* ============ Cards & grids ============ */
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius-md);
+  box-shadow:var(--shadow-card);
+}
+.grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+.grid-2{display:grid; grid-template-columns:1.4fr 1fr; gap:16px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+@media(max-width:1150px){.grid-4{grid-template-columns:repeat(2,1fr);} .grid-2{grid-template-columns:1fr;} .grid-3{grid-template-columns:1fr;}}
+
+/* KPI cards */
+.kpi-card{padding:20px 20px 18px;}
+.kpi-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+.kpi-icon{
+  width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:14px;
+}
+.kpi-name{font-size:13.5px; font-weight:600; color:var(--navy); margin-top:2px;}
+.badge{
+  font-size:10.5px; font-weight:700; padding:4px 9px; border-radius:999px; letter-spacing:.02em;
+  text-transform:uppercase;
+}
+.badge-progress{background:var(--kd-blue-light); color:var(--kd-blue-dark);}
+.badge-completed{background:var(--success-bg); color:var(--success);}
+.badge-pending{background:var(--pending-bg); color:var(--pending);}
+.badge-planned{background:var(--kd-blue-light); color:var(--kd-blue-dark);}
+
+.kpi-value{font-family:'Sora',sans-serif; font-size:30px; font-weight:700; color:var(--navy); margin:6px 0 10px;}
+.progress-track{height:7px; background:#EEF1F6; border-radius:99px; overflow:hidden;}
+.progress-fill{height:100%; border-radius:99px;}
+
+/* Checklist cards */
+.list-card{padding:18px 20px 20px;}
+.list-card .lc-head{display:flex; align-items:center; gap:9px; margin-bottom:14px;}
+.list-card .lc-head i{font-size:13px;}
+.list-card .lc-head h3{font-size:13.5px; font-weight:700; color:var(--navy);}
+.lc-items{list-style:none; display:flex; flex-direction:column; gap:10px;}
+.lc-items li{display:flex; align-items:flex-start; gap:10px; font-size:13px; color:var(--text); line-height:1.5;}
+.lc-items li i{margin-top:2.5px; font-size:12px; flex-shrink:0;}
+.lc-items.done li i{color:var(--success);}
+.lc-items.risk li{align-items:flex-start;}
+.lc-items.risk li i{color:var(--warning);}
+.lc-items.next li i{color:var(--kd-blue);}
+
+/* Milestones */
+.milestones{display:grid; grid-template-columns:repeat(6,1fr); gap:12px;}
+@media(max-width:1150px){.milestones{grid-template-columns:repeat(3,1fr);}}
+.ms-card{padding:16px 14px; position:relative; overflow:hidden;}
+.ms-card.current{border-color:var(--kd-blue); box-shadow:0 0 0 3px var(--kd-blue-light);}
+.ms-week{font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:var(--text-faint); margin-bottom:8px; display:flex; align-items:center; justify-content:space-between;}
+.ms-week .now-dot{width:6px; height:6px; border-radius:50%; background:var(--kd-blue); box-shadow:0 0 0 3px var(--kd-blue-light);}
+.ms-items{list-style:none; font-size:12.5px; color:var(--text); display:flex; flex-direction:column; gap:6px;}
+.ms-items li{display:flex; align-items:center; gap:6px;}
+.ms-items li::before{content:''; width:4px; height:4px; border-radius:50%; background:var(--kd-blue); flex-shrink:0;}
+
+/* Countries chip row */
+.chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+.chip{
+  display:flex; align-items:center; gap:7px; background:#fff; border:1px solid var(--border);
+  border-radius:999px; padding:7px 13px 7px 9px; font-size:12.5px; font-weight:500; color:var(--text);
+}
+.chip .flag{width:20px; height:20px; border-radius:50%; background:var(--kd-blue-light); color:var(--kd-blue-dark); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700;}
+
+/* ============ Tables / Matrix ============ */
+.table-wrap{overflow-x:auto; border-radius:var(--radius-md); border:1px solid var(--border); background:#fff; box-shadow:var(--shadow-card);}
+table{border-collapse:collapse; width:100%; min-width:760px;}
+thead th{
+  background:#F8FAFD; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted);
+  font-weight:700; text-align:center; padding:13px 10px; border-bottom:1px solid var(--border); white-space:nowrap;
+}
+thead th:first-child{text-align:left; position:sticky; left:0; background:#F8FAFD; z-index:2; padding-left:18px;}
+tbody td{padding:11px 10px; border-bottom:1px solid var(--border); text-align:center; font-size:13px; color:var(--text);}
+tbody td:first-child{text-align:left; font-weight:600; position:sticky; left:0; background:#fff; z-index:1; padding-left:18px; white-space:nowrap;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:#FAFBFD;}
+tbody tr:hover td:first-child{background:#F5F8FE;}
+
+.status-icon{font-size:16px;}
+.status-icon.done{color:var(--success);}
+.status-icon.migrate{color:var(--warning);}
+.status-icon.todo{color:#D3DAE6;}
+
+.legend{display:flex; gap:22px; flex-wrap:wrap; padding:14px 18px; font-size:12.5px; color:var(--text-muted); align-items:center;}
+.legend .li{display:flex; align-items:center; gap:7px;}
+
+.remark-badge{font-size:11.5px; color:var(--text-muted); font-style:normal;}
+.status-tag{font-size:11px; font-weight:700; padding:4px 10px; border-radius:6px; white-space:nowrap;}
+
+/* Content strategy phases */
+.phase-card{padding:19px 20px;}
+.phase-head{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+.phase-num{
+  width:26px; height:26px; border-radius:8px; background:var(--kd-blue-light); color:var(--kd-blue-dark);
+  font-family:'Sora',sans-serif; font-weight:700; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.phase-head h3{font-size:13.5px; font-weight:700; color:var(--navy);}
+.phase-card ul{list-style:none; display:flex; flex-direction:column; gap:9px;}
+.phase-card li{display:flex; gap:9px; font-size:12.5px; color:var(--text); align-items:flex-start; line-height:1.5;}
+.phase-card li i{color:var(--kd-blue); font-size:11px; margin-top:3px;}
+
+/* ============ Gantt ============ */
+.gantt-card{padding:22px 24px 26px; overflow-x:auto;}
+.gantt-inner{min-width:840px;}
+.gantt-header{
+  display:grid; grid-template-columns:210px repeat(6,1fr); gap:0;
+  padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:6px;
+}
+.gantt-header .wk{
+  text-align:center; font-size:11px; font-weight:700; color:var(--text-muted);
+  font-family:'JetBrains Mono',monospace; position:relative;
+}
+.gantt-header .wk.current{color:var(--kd-blue);}
+.gantt-group-label{
+  display:flex; align-items:center; gap:8px; padding:14px 0 8px; font-size:11.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.04em;
+}
+.gantt-group-label .dot{width:8px; height:8px; border-radius:2.5px;}
+.gantt-row{display:grid; grid-template-columns:210px repeat(6,1fr); align-items:center; min-height:34px; position:relative;}
+.gantt-row .task-label{font-size:12.5px; color:var(--text); padding-right:14px;}
+.gantt-row .bar-track{grid-column:2 / span 6; position:relative; height:22px;}
+.gantt-row .bar-track .cell-grid{position:absolute; inset:0; display:grid; grid-template-columns:repeat(6,1fr);}
+.gantt-row .bar-track .cell-grid div{border-left:1px dashed #EDF0F6;}
+.gantt-bar{
+  position:absolute; top:2px; bottom:2px; border-radius:6px; display:flex; align-items:center; padding:0 9px;
+  font-size:10.5px; font-weight:600; color:#fff; white-space:nowrap; overflow:hidden;
+  box-shadow:0 1px 3px rgba(11,27,51,0.15);
+}
+.current-week-line{
+  position:absolute; top:0; bottom:0; width:2px; background:var(--kd-blue); opacity:.55;
+}
+.current-week-line::after{
+  content:'NOW'; position:absolute; top:-18px; left:50%; transform:translateX(-50%);
+  font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; color:var(--kd-blue);
+  background:var(--kd-blue-light); padding:1px 5px; border-radius:4px; letter-spacing:.05em;
+}
+
+/* Pilot campaigns */
+.campaign-card{padding:18px 20px; display:flex; flex-direction:column; gap:10px;}
+.campaign-card .cc-top{display:flex; align-items:center; justify-content:space-between;}
+.campaign-card .country{display:flex; align-items:center; gap:9px; font-weight:700; font-size:13.5px; color:var(--navy);}
+.campaign-card .country .flag{width:26px; height:26px; border-radius:50%; background:var(--kd-blue-light); color:var(--kd-blue-dark); display:flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700;}
+.campaign-card .name{font-size:13px; color:var(--text-muted);}
+.campaign-card .meta{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-muted);}
+
+footer.doc-foot{padding:34px 36px 50px; color:var(--text-faint); font-size:11.5px; text-align:center;}
+
+::-webkit-scrollbar{height:8px; width:8px;}
+::-webkit-scrollbar-thumb{background:#D6DDEA; border-radius:99px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">KD</div>
+      <div class="brand-text">
+        <div class="t1">Kingdee International</div>
+        <div class="t2">海外新媒体运营 SOP</div>
+      </div>
+    </div>
+
+    <div class="nav-label">导航 Navigation</div>
+    <ul class="nav" id="nav">
+      <li class="nav-item active" data-page="dashboard"><i class="fa-solid fa-gauge-high"></i>Dashboard 总览</li>
+      <li class="nav-item" data-page="country"><i class="fa-solid fa-earth-asia"></i>国家账号进度</li>
+      <li class="nav-item" data-page="content"><i class="fa-solid fa-folder-open"></i>内容分发追踪</li>
+      <li class="nav-item" data-page="timeline"><i class="fa-solid fa-timeline"></i>项目时间线</li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="row"><span>Version</span><span id="foot-version">–</span></div>
+      <div class="row"><span>Owner</span><span>Marketing HQ</span></div>
+      <div class="row"><span>周期 Duration</span><span id="foot-duration">–</span></div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">Dashboard 总览</h1>
+        <div class="sub" id="page-sub">全球社媒建设与推广进度 · 管理层周会回顾工具</div>
+      </div>
+      <div class="topbar-right">
+        <div class="pill accent"><i class="fa-solid fa-calendar-week"></i><span id="pill-week">Week – / –</span></div>
+        <div class="pill"><i class="fa-regular fa-clock"></i><span id="pill-updated">更新于 –</span></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ================= PAGE: DASHBOARD ================= -->
+      <section class="page active" id="page-dashboard">
+
+        <div class="section-title"><h2>四大工作流总体进度 · Overall Progress</h2><span class="hint">Build → Manage → Operate → Review &amp; Optimize</span></div>
+        <div class="grid-4" id="kpi-grid"></div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card list-card">
+            <div class="lc-head"><i class="fa-solid fa-circle-check" style="color:var(--success)"></i><h3>本周完成事项 · This Week Completed</h3></div>
+            <ul class="lc-items done" id="list-completed"></ul>
+          </div>
+          <div class="card list-card">
+            <div class="lc-head"><i class="fa-solid fa-triangle-exclamation" style="color:var(--warning)"></i><h3>当前风险 · Current Risks</h3></div>
+            <ul class="lc-items risk" id="list-risks"></ul>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card list-card">
+            <div class="lc-head"><i class="fa-solid fa-forward" style="color:var(--kd-blue)"></i><h3>下周优先事项 · Next Week Priorities</h3></div>
+            <ul class="lc-items next" id="list-next"></ul>
+          </div>
+          <div class="card list-card">
+            <div class="lc-head"><i class="fa-solid fa-earth-asia" style="color:var(--kd-blue-dark)"></i><h3>覆盖国家 · Countries Covered</h3></div>
+            <div class="chip-row" id="country-chips"></div>
+          </div>
+        </div>
+
+        <div class="section-title"><h2>里程碑 · Milestones</h2><span class="hint">Week 1 – Week 6</span></div>
+        <div class="milestones" id="milestones"></div>
+      </section>
+
+      <!-- ================= PAGE: COUNTRY ================= -->
+      <section class="page" id="page-country">
+        <div class="section-title"><h2>国家账号搭建进度矩阵 · Account Matrix</h2><span class="hint">7 Countries × Platforms &amp; Tasks</span></div>
+        <div class="table-wrap">
+          <div class="legend">
+            <div class="li"><i class="fa-solid fa-circle-check status-icon done"></i> 已完成 Completed</div>
+            <div class="li"><i class="fa-solid fa-circle-half-stroke status-icon migrate"></i> 已有账号，待迁移 Existing Account (Migration Required)</div>
+            <div class="li"><i class="fa-regular fa-circle status-icon todo"></i> 未开始 Not Started</div>
+          </div>
+          <table id="country-table"></table>
+        </div>
+      </section>
+
+      <!-- ================= PAGE: CONTENT ================= -->
+      <section class="page" id="page-content">
+        <div class="section-title"><h2>内容素材库进度 · Content Repository</h2><span class="hint">Google Drive → 翻译 → 双语 → AI 海报 / 视频</span></div>
+        <div class="table-wrap">
+          <table id="content-table"></table>
+        </div>
+
+        <div class="section-title"><h2>内容策略分期 · Current Content Strategy</h2><span class="hint">Phase 1 – Phase 3</span></div>
+        <div class="grid-3" id="phase-grid"></div>
+      </section>
+
+      <!-- ================= PAGE: TIMELINE ================= -->
+      <section class="page" id="page-timeline">
+        <div class="section-title"><h2>项目排期 · Gantt Timeline</h2><span class="hint">Week 1 – Week 6</span></div>
+        <div class="card gantt-card">
+          <div class="gantt-inner" id="gantt"></div>
+        </div>
+
+        <div class="section-title"><h2>首批广告试投计划 · Pilot Campaign Plan</h2><span class="hint">验证 Meta 广告效果，建立标准报告框架</span></div>
+        <div class="grid-2" id="campaign-grid"></div>
+      </section>
+
+    </div>
+
+    <footer class="doc-foot">Kingdee International · Global Social Media Development &amp; Promotion Dashboard · Product Requirement Document (PRD)</footer>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   DASHBOARD DATA
+   —— 后续如需更新工作清单 / 进度，只需编辑下面这个 DATA 对象，
+      页面会自动重新渲染，无需改动 HTML/CSS 结构。
+   ===================================================================== */
+const DATA = {
+  meta:{
+    version:"V1.0",
+    owner:"Kingdee International Marketing Headquarters",
+    duration:"Week 1 – Week 6",
+    currentWeek:2,
+    lastUpdated:"2026-07-20"
+  },
+
+  countries:["Singapore","Malaysia","Indonesia","Thailand","Vietnam","Qatar","Macau"],
+
+  overallProgress:[
+    {module:"Build",              progress:80, status:"in-progress"},
+    {module:"Manage",             progress:45, status:"in-progress"},
+    {module:"Operate",            progress:25, status:"in-progress"},
+    {module:"Review & Optimize",  progress:0,  status:"pending"}
+  ],
+
+  weekCompleted:[
+    "Gmail procurement completed for seven countries",
+    "Country social media platform survey completed",
+    "Official account setup initiated",
+    "Indonesia account credentials delivered",
+    "Google Drive repository established"
+  ],
+
+  risks:[
+    "Facebook Business still requires personal Facebook accounts.",
+    "One Meta Business Portfolio currently supports approximately four Business Assets.",
+    "Existing account migration process still requires testing.",
+    "Meta account structure requires further optimization."
+  ],
+
+  nextWeek:[
+    "Vietnam account delivery",
+    "Malaysia account delivery",
+    "Meta Business testing",
+    "Google Drive content organization",
+    "AI Translation Agent pilot",
+    "Existing account migration"
+  ],
+
+  milestones:[
+    {week:1, items:["Gmail Procurement","Country Survey","Account Setup"]},
+    {week:2, items:["Meta Business","Account Migration"]},
+    {week:3, items:["Content Repository","AI Translation"]},
+    {week:4, items:["AI Poster","AI Video"]},
+    {week:5, items:["Meta Ads","Campaign Launch"]},
+    {week:6, items:["Review","Optimization"]}
+  ],
+
+  /* status values: "done" | "migrate" | "todo" */
+  countryPlatforms:[
+    {task:"Gmail Procurement",             s:{Singapore:"done", Qatar:"done", Vietnam:"done",    Malaysia:"done", Thailand:"done", Indonesia:"done", Macau:"done"}},
+    {task:"Country Survey",                s:{Singapore:"done", Qatar:"done", Vietnam:"done",    Malaysia:"done", Thailand:"done", Indonesia:"done", Macau:"done"}},
+    {task:"Facebook",                      s:{Singapore:"todo", Qatar:"todo", Vietnam:"migrate", Malaysia:"todo", Thailand:"todo", Indonesia:"todo", Macau:"migrate"}},
+    {task:"Instagram",                     s:{Singapore:"todo", Qatar:"todo", Vietnam:"migrate", Malaysia:"todo", Thailand:"todo", Indonesia:"todo", Macau:"migrate"}},
+    {task:"LinkedIn",                      s:{Singapore:"todo", Qatar:"todo", Vietnam:"todo",    Malaysia:"todo", Thailand:"todo", Indonesia:"todo", Macau:"todo"}},
+    {task:"YouTube",                       s:{Singapore:"todo", Qatar:"todo", Vietnam:"todo",    Malaysia:"todo", Thailand:"todo", Indonesia:"todo", Macau:"todo"}},
+    {task:"TikTok",                        s:{Singapore:"todo", Qatar:"todo", Vietnam:"todo",    Malaysia:"todo", Thailand:"todo", Indonesia:"todo", Macau:"todo"}},
+    {task:"X (Twitter)",                   s:{Singapore:"todo", Qatar:"todo", Vietnam:"todo",    Malaysia:"todo", Thailand:"todo", Indonesia:"todo", Macau:"todo"}},
+    {task:"Google Business Profile",       s:{Singapore:"todo", Qatar:"todo", Vietnam:"todo",    Malaysia:"todo", Thailand:"todo", Indonesia:"todo", Macau:"todo"}},
+    {task:"Meta Business Setup",           s:{Singapore:"todo", Qatar:"todo", Vietnam:"todo",    Malaysia:"todo", Thailand:"todo", Indonesia:"todo", Macau:"todo"}},
+    {task:"Login Credentials Organized",   s:{Singapore:"todo", Qatar:"todo", Vietnam:"todo",    Malaysia:"todo", Thailand:"todo", Indonesia:"done", Macau:"todo"}},
+    {task:"Credentials Delivered",         s:{Singapore:"todo", Qatar:"todo", Vietnam:"todo",    Malaysia:"todo", Thailand:"todo", Indonesia:"done", Macau:"todo"}},
+    {task:"Existing Account Migration",    s:{Singapore:"todo", Qatar:"todo", Vietnam:"todo",    Malaysia:"todo", Thailand:"todo", Indonesia:"todo", Macau:"todo"}}
+  ],
+
+  /* status values for content cols: "done" | "migrate" | "todo" */
+  contentRepository:[
+    {category:"Holiday Posters",     drive:"done",    translation:"done",    bilingual:"done",    poster:"todo", video:"todo", status:"Completed",   remarks:"Existing Assets"},
+    {category:"Product Brochures",   drive:"done",    translation:"migrate", bilingual:"migrate", poster:"todo", video:"todo", status:"In Progress", remarks:"Organizing"},
+    {category:"Customer Success Stories", drive:"done", translation:"migrate", bilingual:"migrate", poster:"todo", video:"todo", status:"In Progress", remarks:"Collecting"},
+    {category:"Corporate Profile",   drive:"done",    translation:"migrate", bilingual:"migrate", poster:"todo", video:"todo", status:"In Progress", remarks:"Updating"},
+    {category:"Event Materials",     drive:"done",    translation:"migrate", bilingual:"migrate", poster:"todo", video:"todo", status:"In Progress", remarks:"Continuous Update"},
+    {category:"Press Releases",      drive:"todo",    translation:"todo",    bilingual:"todo",    poster:"todo", video:"todo", status:"Pending",     remarks:"—"},
+    {category:"Video Assets",        drive:"todo",    translation:"todo",    bilingual:"todo",    poster:"todo", video:"todo", status:"Pending",     remarks:"—"},
+    {category:"AI Templates",        drive:"todo",    translation:"todo",    bilingual:"todo",    poster:"todo", video:"todo", status:"Pending",     remarks:"—"}
+  ],
+
+  contentStrategy:[
+    {phase:1, title:"素材整理与归档", items:["Organize existing materials","Build Google Drive repository","Classify marketing assets","Upload holiday posters","Upload product materials","Upload customer success stories"]},
+    {phase:2, title:"AI 翻译与多语言化", items:["AI Translation","Batch bilingual conversion","Establish multilingual asset library"]},
+    {phase:3, title:"AI 内容生产", items:["AI Poster Creation","AI Video Creation","Social Media Content Templates","Country Content Toolkit"]}
+  ],
+
+  /* Gantt: week span is inclusive, 1-6 */
+  timeline:[
+    {group:"Build", color:"var(--mod-build)", tasks:[
+      {name:"Gmail Procurement", start:1, end:1},
+      {name:"Country Survey", start:1, end:1},
+      {name:"Official Account Setup", start:1, end:2},
+      {name:"Login Credentials Organization", start:2, end:3},
+      {name:"Existing Account Migration", start:2, end:3}
+    ]},
+    {group:"Manage", color:"var(--mod-manage)", tasks:[
+      {name:"Meta Business Integration", start:2, end:3},
+      {name:"Business Manager Configuration", start:2, end:3},
+      {name:"Asset Permission Testing", start:2, end:3}
+    ]},
+    {group:"Operate", color:"var(--mod-operate)", tasks:[
+      {name:"Google Drive Repository", start:3, end:4},
+      {name:"Holiday Assets", start:3, end:4},
+      {name:"Product Materials", start:3, end:4},
+      {name:"Customer Cases", start:3, end:4},
+      {name:"AI Translation", start:3, end:4},
+      {name:"AI Poster Creation", start:4, end:5},
+      {name:"AI Video Creation", start:4, end:5}
+    ]},
+    {group:"Review & Optimize", color:"var(--mod-review)", tasks:[
+      {name:"Meta Ads Learning", start:5, end:5},
+      {name:"Pilot Campaign Launch", start:5, end:5},
+      {name:"Performance Analysis", start:6, end:6},
+      {name:"Project Review", start:6, end:6}
+    ]}
+  ],
+
+  pilotCampaigns:[
+    {country:"Indonesia", campaign:"DTI-CX Expo", timeline:"5–6 August", status:"Planned"},
+    {country:"Vietnam", campaign:"Vietnam Consumer Brands Summit", timeline:"27 August", status:"Planned"}
+  ]
+};
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+const statusMeta = {
+  "in-progress":{label:"In Progress", badge:"badge-progress", color:"var(--kd-blue)"},
+  "pending":{label:"Pending", badge:"badge-pending", color:"var(--pending)"},
+  "completed":{label:"Completed", badge:"badge-completed", color:"var(--success)"}
+};
+const moduleIcon = {
+  "Build":{icon:"fa-solid fa-hammer", bg:"var(--mod-build-bg)", fg:"var(--mod-build)"},
+  "Manage":{icon:"fa-solid fa-diagram-project", bg:"var(--mod-manage-bg)", fg:"var(--mod-manage)"},
+  "Operate":{icon:"fa-solid fa-gears", bg:"var(--mod-operate-bg)", fg:"var(--mod-operate)"},
+  "Review & Optimize":{icon:"fa-solid fa-chart-line", bg:"var(--mod-review-bg)", fg:"var(--mod-review)"}
+};
+const iconFor = s => s==="done" ? '<i class="fa-solid fa-circle-check status-icon done"></i>'
+                    : s==="migrate" ? '<i class="fa-solid fa-circle-half-stroke status-icon migrate"></i>'
+                    : '<i class="fa-regular fa-circle status-icon todo"></i>';
+const contentStatusTag = st => {
+  const map = {"Completed":["var(--success-bg)","var(--success)"], "In Progress":["var(--kd-blue-light)","var(--kd-blue-dark)"], "Pending":["var(--pending-bg)","var(--pending)"]};
+  const [bg,fg] = map[st] || map["Pending"];
+  return `<span class="status-tag" style="background:${bg};color:${fg}">${st}</span>`;
+};
+const countryInitials = c => c.slice(0,2).toUpperCase();
+
+function renderMeta(){
+  document.getElementById("foot-version").textContent = DATA.meta.version;
+  document.getElementById("foot-duration").textContent = DATA.meta.duration;
+  document.getElementById("pill-week").textContent = `Week ${DATA.meta.currentWeek} / 6`;
+  document.getElementById("pill-updated").textContent = `更新于 ${DATA.meta.lastUpdated}`;
+}
+
+function renderKPIs(){
+  const el = document.getElementById("kpi-grid");
+  el.innerHTML = DATA.overallProgress.map(m=>{
+    const sm = statusMeta[m.status];
+    const mi = moduleIcon[m.module];
+    return `
+    <div class="card kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-icon" style="background:${mi.bg};color:${mi.fg}"><i class="${mi.icon}"></i></div>
+        <span class="badge ${sm.badge}">${sm.label}</span>
+      </div>
+      <div class="kpi-name">${m.module}</div>
+      <div class="kpi-value mono">${m.progress}%</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${m.progress}%;background:${mi.fg}"></div></div>
+    </div>`;
+  }).join("");
+}
+
+function renderLists(){
+  document.getElementById("list-completed").innerHTML = DATA.weekCompleted.map(t=>`<li><i class="fa-solid fa-check"></i>${t}</li>`).join("");
+  document.getElementById("list-risks").innerHTML = DATA.risks.map(t=>`<li><i class="fa-solid fa-triangle-exclamation"></i>${t}</li>`).join("");
+  document.getElementById("list-next").innerHTML = DATA.nextWeek.map(t=>`<li><i class="fa-solid fa-circle-arrow-right"></i>${t}</li>`).join("");
+  document.getElementById("country-chips").innerHTML = DATA.countries.map(c=>`<div class="chip"><span class="flag">${countryInitials(c)}</span>${c}</div>`).join("");
+}
+
+function renderMilestones(){
+  document.getElementById("milestones").innerHTML = DATA.milestones.map(m=>`
+    <div class="card ms-card ${m.week===DATA.meta.currentWeek ? 'current':''}">
+      <div class="ms-week">Week ${m.week} ${m.week===DATA.meta.currentWeek ? '<span class="now-dot"></span>' : ''}</div>
+      <ul class="ms-items">${m.items.map(i=>`<li>${i}</li>`).join("")}</ul>
+    </div>`).join("");
+}
+
+function renderCountryTable(){
+  const cols = DATA.countries;
+  let head = `<thead><tr><th>Platform / Task</th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead>`;
+  let body = "<tbody>" + DATA.countryPlatforms.map(row=>`
+    <tr><td>${row.task}</td>${cols.map(c=>`<td>${iconFor(row.s[c])}</td>`).join("")}</tr>`).join("") + "</tbody>";
+  document.getElementById("country-table").innerHTML = head + body;
+}
+
+function renderContentTable(){
+  let head = `<thead><tr><th>Category</th><th>Google Drive</th><th>AI Translation</th><th>Bilingual</th><th>AI Poster</th><th>AI Video</th><th>Status</th><th>Remarks</th></tr></thead>`;
+  let body = "<tbody>" + DATA.contentRepository.map(r=>`
+    <tr>
+      <td>${r.category}</td>
+      <td>${iconFor(r.drive)}</td>
+      <td>${iconFor(r.translation)}</td>
+      <td>${iconFor(r.bilingual)}</td>
+      <td>${iconFor(r.poster)}</td>
+      <td>${iconFor(r.video)}</td>
+      <td>${contentStatusTag(r.status)}</td>
+      <td class="remark-badge">${r.remarks}</td>
+    </tr>`).join("") + "</tbody>";
+  document.getElementById("content-table").innerHTML = head + body;
+}
+
+function renderPhases(){
+  document.getElementById("phase-grid").innerHTML = DATA.contentStrategy.map(p=>`
+    <div class="card phase-card">
+      <div class="phase-head"><div class="phase-num">${p.phase}</div><h3>Phase ${p.phase} · ${p.title}</h3></div>
+      <ul>${p.items.map(i=>`<li><i class="fa-solid fa-check"></i>${i}</li>`).join("")}</ul>
+    </div>`).join("");
+}
+
+function renderGantt(){
+  const weeks = [1,2,3,4,5,6];
+  let header = `<div class="gantt-header"><div></div>${weeks.map(w=>`<div class="wk ${w===DATA.meta.currentWeek?'current':''}">WEEK ${w}</div>`).join("")}</div>`;
+
+  let rows = "";
+  DATA.timeline.forEach(group=>{
+    rows += `<div class="gantt-group-label" style="color:${group.color}"><span class="dot" style="background:${group.color}"></span>${group.group}</div>`;
+    group.tasks.forEach(t=>{
+      const showLine = (DATA.meta.currentWeek >= 1 && DATA.meta.currentWeek <= 6);
+      rows += `
+      <div class="gantt-row">
+        <div class="task-label">${t.name}</div>
+        <div class="bar-track">
+          <div class="cell-grid">${weeks.map(()=>"<div></div>").join("")}</div>
+          <div class="gantt-bar" style="grid-column:${t.start} / ${t.end+1}; position:absolute; left:calc(${(t.start-1)/6*100}% + 2px); width:calc(${(t.end-t.start+1)/6*100}% - 4px); background:${group.color}">${t.name}</div>
+          ${showLine ? `<div class="current-week-line" style="left:calc(${(DATA.meta.currentWeek-1)/6*100}%)"></div>` : ""}
+        </div>
+      </div>`;
+    });
+  });
+  document.getElementById("gantt").innerHTML = header + rows;
+}
+
+function renderCampaigns(){
+  document.getElementById("campaign-grid").innerHTML = DATA.pilotCampaigns.map(c=>`
+    <div class="card campaign-card">
+      <div class="cc-top">
+        <div class="country"><span class="flag">${countryInitials(c.country)}</span>${c.country}</div>
+        <span class="badge badge-planned">${c.status}</span>
+      </div>
+      <div class="name">${c.campaign}</div>
+      <div class="meta"><i class="fa-regular fa-calendar"></i>${c.timeline}</div>
+    </div>`).join("");
+}
+
+function renderAll(){
+  renderMeta();
+  renderKPIs();
+  renderLists();
+  renderMilestones();
+  renderCountryTable();
+  renderContentTable();
+  renderPhases();
+  renderGantt();
+  renderCampaigns();
+}
+renderAll();
+
+/* =====================================================================
+   NAVIGATION
+   ===================================================================== */
+const titles = {
+  dashboard:{title:"Dashboard 总览", sub:"全球社媒建设与推广进度 · 管理层周会回顾工具"},
+  country:{title:"国家账号进度", sub:"7 个国家 × 各平台账号搭建状态追踪"},
+  content:{title:"内容分发追踪", sub:"全球营销素材库建设与分发进度"},
+  timeline:{title:"项目时间线", sub:"六周排期 Gantt 视图 与 首批广告试投计划"}
+};
+document.getElementById("nav").addEventListener("click", (e)=>{
+  const item = e.target.closest(".nav-item");
+  if(!item) return;
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+  item.classList.add("active");
+  const page = item.dataset.page;
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page-"+page).classList.add("active");
+  document.getElementById("page-title").textContent = titles[page].title;
+  document.getElementById("page-sub").textContent = titles[page].sub;
+});
+</script>
+</body>
+</html>
